@@ -6,11 +6,18 @@ import { CommonModule } from '@angular/common';
   selector:'test-component',
   standalone: false,
   template: `
+    <div id="noData" *ngIf="inputData.length === 0">No data</div>
+    <div *ngIf="inputData.length > 1">
+      <div id="dataList" *ngFor="let input of inputData ">
+        <div [ngStyle]="{'color': input.length % 2 ? 'red' : 'green'} ">{{input}}</div>
+      </div>
+    </div>
   `
 })
 export class TestComponent {
   constructor() {
   }
+  @Input() inputData: string[] = [];
 
 }
 
